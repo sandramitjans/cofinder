@@ -1,0 +1,2060 @@
+/* =====================================================================
+   Cofidis · Landing Reunificación v2 — CSS para pegar en WPBakery
+   (Ajustes de página ⚙ → CSS personalizado)
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+
+/* ---------------------------------------------------------------------
+   INTERRUPTOR · DATOS AVANZADOS DE CADA DEUDA
+   Mientras exista esta regla, los 6 campos extra (capital inicial,
+   interés, fechas, comisión y nº de contrato) no se ven.
+   Para activarlos: borra estas 3 líneas.
+   --------------------------------------------------------------------- */
+.cof-landing .gform_wrapper .cof-avanzado {
+	display: none !important;
+}
+
+.cof-landing,
+.cof-tarjeta,
+.cof-page,
+.cof-contact {
+	--cof-red: #D61E38;        /* rojo cofidis.es */
+	--cof-red-dark: #B5142E;   /* rojo oscuro (hover) */
+	--cof-red-50: #FFF4F1;     /* melocotón muy claro (opción marcada) */
+	--cof-red-100: #F6D3CB;
+	--cof-yellow: #D61E38;     /* acentos en rojo Cofidis */
+	--cof-yellow-50: #FFF6EA;  /* arena (totales, consejos) */
+	--cof-ink: #2B2523;         /* carbón cálido */
+	--cof-muted: #6F6662;
+	--cof-border: #E5DCD7;
+	--cof-tint: #FBF7F4;        /* crema (tarjetas de deuda) */
+	--cof-white: #FFFFFF;
+	--cof-ok: #138A4B;
+	--cof-radius-lg: 16px;     /* tarjetas */
+	--cof-radius: 8px;         /* campos y botones */
+	--cof-font: 'Outfit', 'Segoe UI', Arial, sans-serif;
+
+	font-family: var(--cof-font);
+	color: var(--cof-ink);
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Fila de WPBakery con la clase cof-landing: solo da aire alrededor */
+.cof-landing:not(.cof-tarjeta) { padding: 24px 12px; }
+
+.cof-landing *, .cof-landing *::before, .cof-landing *::after,
+.cof-tarjeta *, .cof-tarjeta *::before, .cof-tarjeta *::after { box-sizing: border-box; }
+
+/* La tarjeta la crea el JS alrededor del formulario (no depende de columnas ni clases) */
+.cof-tarjeta {
+	position: relative;
+	width: 100%;
+	min-width: 0;
+	max-width: 880px; /* ANCHO EN ESCRITORIO: súbelo o bájalo aquí */
+	margin: 0 auto;
+	background: var(--cof-white);
+	border-radius: var(--cof-radius-lg);
+	box-shadow: 0 24px 48px -20px rgba(29, 29, 27, .18), 0 2px 6px rgba(29, 29, 27, .04);
+	overflow: hidden;
+}
+
+/* ---------- Cabecera roja con el arco amarillo de marca ---------- */
+.cof-landing .gform_wrapper.gravity-theme,
+.cof-landing .gform_wrapper { margin: 0; padding: 0; font-family: var(--cof-font); }
+
+.cof-landing .gform_heading {
+	position: relative;
+	margin: 0;
+	padding: 26px 24px 26px 64px;
+	background: var(--cof-red);
+	overflow: hidden;
+}
+.cof-landing .gform_heading::before {
+	content: "";
+	position: absolute;
+	left: -150px; top: 50%;
+	width: 190px; height: 260px;
+	transform: translateY(-50%);
+	border-radius: 50%;
+	background: var(--cof-yellow);
+}
+.cof-landing .gform_wrapper .gform_title {
+	position: relative;
+	margin: 0;
+	font-family: var(--cof-font);
+	font-size: 1.5rem;
+	font-weight: 700;
+	line-height: 1.15;
+	letter-spacing: -.01em;
+	color: var(--cof-white);
+}
+.cof-landing .gform_required_legend,
+.cof-landing .gform_description { display: none; }
+
+/* ---------- Pasos (1 Contacto · 2 Tus deudas · 3 Identificación) ---------- */
+.cof-landing .gform_wrapper .gf_page_steps {
+	display: flex;
+	justify-content: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin: 0;
+	padding: 14px 16px;
+	background: var(--cof-tint);
+	border-bottom: 1px solid var(--cof-border);
+}
+.cof-landing .gform_wrapper .gf_step {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 6px 14px 6px 6px;
+	border-radius: 999px;
+	border: 1px solid var(--cof-border);
+	background: var(--cof-white);
+	color: var(--cof-muted);
+	font-size: .85rem;
+	font-weight: 600;
+	line-height: 1.2;
+	opacity: 1;
+}
+.cof-landing .gform_wrapper .gf_step_number {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px; height: 24px;
+	border-radius: 50%;
+	border: 0;
+	background: #F1ECEE;
+	color: var(--cof-muted);
+	font-size: .78rem;
+	font-weight: 700;
+}
+.cof-landing .gform_wrapper .gf_step_label { padding: 0; font-size: inherit; font-weight: inherit; color: inherit; }
+.cof-landing .gform_wrapper .gf_step_active {
+	background: var(--cof-red);
+	border-color: var(--cof-red);
+	color: var(--cof-white);
+}
+.cof-landing .gform_wrapper .gf_step_active .gf_step_number { background: rgba(255,255,255,.22); color: var(--cof-white); }
+.cof-landing .gform_wrapper .gf_step_completed { color: var(--cof-red); border-color: var(--cof-red-100); background: var(--cof-red-50); }
+.cof-landing .gform_wrapper .gf_step_completed .gf_step_number { background: var(--cof-red); color: transparent; position: relative; }
+.cof-landing .gform_wrapper .gf_step_completed .gf_step_number::before {
+	content: "✓"; position: absolute; inset: 0;
+	display: flex; align-items: center; justify-content: center;
+	color: var(--cof-white); font-size: .8rem;
+	border: 0; background: none; width: auto; height: auto;
+}
+.cof-landing .gform_wrapper .gf_step_completed .gf_step_number::after { display: none; }
+.cof-landing .gf_step_clear { display: none; }
+
+/* ---------- Cuerpo ---------- */
+.cof-landing .gform_wrapper .gform_body,
+.cof-landing .gform_wrapper .gform_page_footer,
+.cof-landing .gform_wrapper .gform_footer { padding-left: 24px; padding-right: 24px; }
+.cof-landing .gform_wrapper .gform_body { padding-top: 24px; }
+.cof-landing .gform_wrapper .gform_body .gform_page_footer { padding-left: 0; padding-right: 0; }
+
+.cof-landing .gform_wrapper .gform_fields {
+	column-gap: 0 !important;
+	row-gap: 0 !important;
+}
+.cof-landing .gform_wrapper .gfield { margin: 0 0 20px; padding: 0; }
+
+.cof-landing .cof-step-title {
+	margin: 0 0 4px;
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: var(--cof-ink);
+}
+.cof-landing .cof-step-subtitle {
+	margin: 0;
+	font-size: .98rem;
+	line-height: 1.5;
+	color: var(--cof-muted);
+}
+.cof-landing .cof-notice {
+	margin-top: 16px;
+	padding: 12px 16px;
+	border-left: 4px solid var(--cof-red);
+	border-radius: 0 var(--cof-radius) var(--cof-radius) 0;
+	background: var(--cof-red-50);
+	font-size: .92rem;
+	line-height: 1.5;
+}
+.cof-landing .cof-notice p {
+	margin: 0;
+	font-family: var(--cof-font) !important; /* el tema pone su propia letra en los <p> */
+	font-size: .92rem;
+	line-height: 1.5;
+	color: var(--cof-ink);
+}
+.cof-landing .cof-notice p + p { margin-top: 10px; } /* espacio entre los dos avisos */
+
+/* Todos los textos del formulario con la tipografía de Cofidis, aunque el tema la cambie */
+.cof-tarjeta p, .cof-tarjeta span, .cof-tarjeta label, .cof-tarjeta legend,
+.cof-tarjeta h2, .cof-tarjeta h3, .cof-tarjeta input, .cof-tarjeta select,
+.cof-tarjeta button, .cof-tarjeta a { font-family: var(--cof-font) !important; }
+.cof-landing .cof-notice p::before { content: "•"; color: var(--cof-red); font-weight: 700; margin-right: 8px; }
+
+/* ---------- Etiquetas ---------- */
+.cof-landing .gform_wrapper .gfield_label,
+.cof-landing .gform_wrapper legend.gfield_label {
+	display: block;
+	margin: 0 0 8px;
+	padding: 0;
+	font-family: var(--cof-font);
+	font-size: .8rem;
+	font-weight: 700;
+	letter-spacing: .05em;
+	text-transform: uppercase;
+	color: var(--cof-muted);
+}
+/* La leyenda de los fieldset (radios, casillas, fecha) en flujo normal, para que el fondo de la tarjeta no se corte */
+.cof-landing .gform_wrapper fieldset.gfield > legend.gfield_label { float: left; width: 100%; }
+.cof-landing .gform_wrapper fieldset.gfield > legend.gfield_label + * { clear: both; }
+.cof-landing .gform_wrapper .gfield_required { color: var(--cof-red); margin-left: 2px; font-size: inherit; }
+.cof-landing .gform_wrapper .gfield_required_text { display: none; }
+.cof-landing .gform_wrapper .gfield_required_asterisk { display: inline; }
+.cof-landing .gform_wrapper .gfield_description { font-size: .82rem; color: var(--cof-muted); padding-top: 6px; }
+
+/* ---------- Inputs ---------- */
+.cof-landing .gform_wrapper input[type="text"],
+.cof-landing .gform_wrapper input[type="tel"],
+.cof-landing .gform_wrapper input[type="email"],
+.cof-landing .gform_wrapper input[type="number"],
+.cof-landing .gform_wrapper select {
+	width: 100%;
+	min-height: 48px;
+	margin: 0;
+	padding: 10px 14px;
+	border: 1.5px solid var(--cof-border);
+	border-radius: var(--cof-radius);
+	background-color: var(--cof-white);
+	box-shadow: none;
+	font-family: var(--cof-font);
+	font-size: 1rem;
+	font-weight: 600;
+	color: var(--cof-ink);
+	transition: border-color .15s ease, box-shadow .15s ease;
+	-webkit-appearance: none;
+	appearance: none;
+}
+.cof-landing .gform_wrapper select {
+	padding-right: 42px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23E30041'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 14px center;
+	background-size: 16px;
+}
+.cof-landing .gform_wrapper input::placeholder { color: #A9A2A5; font-weight: 400; }
+.cof-landing .gform_wrapper input:focus,
+.cof-landing .gform_wrapper select:focus {
+	outline: none;
+	border-color: var(--cof-red);
+	box-shadow: 0 0 0 4px rgba(227, 0, 65, .12);
+}
+
+/* Fecha de nacimiento en 3 casillas (DD / MM / AAAA) */
+.cof-landing .gform_wrapper .ginput_container_date,
+.cof-landing .gform_wrapper .ginput_complex.ginput_container_date { display: flex; gap: 10px; flex-wrap: nowrap; }
+.cof-landing .gform_wrapper .gfield_date_day,
+.cof-landing .gform_wrapper .gfield_date_month { flex: 0 0 76px; max-width: 76px; margin: 0; padding: 0; }
+.cof-landing .gform_wrapper .gfield_date_year { flex: 0 0 110px; max-width: 110px; margin: 0; padding: 0; }
+.cof-landing .gform_wrapper .gfield_date_day input,
+.cof-landing .gform_wrapper .gfield_date_month input,
+.cof-landing .gform_wrapper .gfield_date_year input { text-align: center; }
+.cof-landing .gform_wrapper .ginput_container_date label { display: none; }
+
+/* ---------- Botones de opción (medio, nº de deudas, Sí/No, días, tramos) ---------- */
+.cof-landing .gform_wrapper .gfield_radio,
+.cof-landing .gform_wrapper .gfield_checkbox {
+	display: grid;
+	gap: 10px;
+}
+.cof-landing .cof-toggle .gfield_radio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cof-landing .cof-num .gfield_radio { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cof-landing .cof-dias .gfield_checkbox { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.cof-landing .cof-tramos .gfield_checkbox { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.cof-landing .gform_wrapper .cof-toggle .gchoice,
+.cof-landing .gform_wrapper .cof-num .gchoice,
+.cof-landing .gform_wrapper .cof-pills .gchoice {
+	position: relative;
+	display: block;
+	margin: 0;
+	padding: 0;
+}
+.cof-landing .gform_wrapper .cof-toggle .gchoice input,
+.cof-landing .gform_wrapper .cof-num .gchoice input,
+.cof-landing .gform_wrapper .cof-pills .gchoice input {
+	position: absolute;
+	opacity: 0;
+	width: 1px; height: 1px;
+	margin: 0;
+}
+.cof-landing .gform_wrapper .cof-toggle .gchoice label,
+.cof-landing .gform_wrapper .cof-num .gchoice label,
+.cof-landing .gform_wrapper .cof-pills .gchoice label {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	width: 100%;
+	max-width: none;
+	min-height: 48px;
+	margin: 0;
+	padding: 10px 8px;
+	border: 1.5px solid var(--cof-border);
+	border-radius: var(--cof-radius);
+	background: var(--cof-white);
+	color: var(--cof-ink);
+	font-family: var(--cof-font);
+	font-size: .98rem;
+	font-weight: 600;
+	line-height: 1.2;
+	text-align: center;
+	cursor: pointer;
+	user-select: none;
+	transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.cof-landing .gform_wrapper .cof-num .gchoice label { min-height: 56px; font-size: 1.2rem; font-weight: 700; }
+.cof-landing .gform_wrapper .cof-pills .gchoice label { font-size: .9rem; }
+
+.cof-landing .gform_wrapper .gchoice label:hover { border-color: #CFC7CA; }
+.cof-landing .gform_wrapper .cof-toggle .gchoice input:checked + label,
+.cof-landing .gform_wrapper .cof-num .gchoice input:checked + label,
+.cof-landing .gform_wrapper .cof-pills .gchoice input:checked + label {
+	border-color: var(--cof-red);
+	background: var(--cof-red-50);
+	color: var(--cof-red);
+	box-shadow: 0 0 0 1px var(--cof-red) inset;
+}
+.cof-landing .gform_wrapper .cof-pills .gchoice input:checked + label::before { content: "✓"; font-weight: 700; }
+.cof-landing .gform_wrapper .gchoice input:focus-visible + label { box-shadow: 0 0 0 4px rgba(227, 0, 65, .2); }
+
+/* ---------- Tarjeta de cada deuda ---------- */
+.cof-landing .gform_wrapper .cof-debt-title {
+	margin: 8px 0 0;
+	padding: 16px 20px 6px;
+	border: 0;
+	border-radius: var(--cof-radius) var(--cof-radius) 0 0;
+	background: var(--cof-tint);
+}
+.cof-landing .gform_wrapper .cof-debt-title .gsection_title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	font-family: var(--cof-font);
+	font-size: 1.15rem;
+	font-weight: 700;
+	color: var(--cof-red);
+}
+.cof-landing .gform_wrapper .cof-debt-title .gsection_title::before {
+	content: "";
+	width: 10px; height: 10px;
+	border-radius: 50%;
+	background: var(--cof-yellow);
+	box-shadow: 0 0 0 4px var(--cof-yellow-50);
+}
+.cof-landing .gform_wrapper .gsection { border-bottom: 0; padding-bottom: 6px; }
+.cof-landing .gform_wrapper .cof-debt {
+	margin: 0;
+	padding: 10px 20px;
+	background: var(--cof-tint);
+}
+.cof-landing .gform_wrapper .cof-debt.cof-last {
+	padding-bottom: 20px;
+	margin-bottom: 16px;
+	border-radius: 0 0 var(--cof-radius) var(--cof-radius);
+}
+.cof-landing .gform_wrapper .cof-avanzado .gfield_label { color: #8A8285; }
+
+/* Sección técnica "Total" (solo sirve para que el total no dependa de la Deuda 8): invisible */
+.cof-landing .gform_wrapper .cof-section-reset { display: none !important; }
+
+/* ---------- Sumatorio ---------- */
+.cof-landing .cof-total {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 16px 20px;
+	border: 1.5px solid var(--cof-yellow);
+	border-radius: var(--cof-radius);
+	background: var(--cof-yellow-50);
+}
+.cof-landing .cof-total-label { font-size: .95rem; font-weight: 700; color: var(--cof-ink); }
+.cof-landing .cof-total-amount {
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: var(--cof-red);
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Consentimiento ---------- */
+.cof-landing .gform_wrapper .cof-consent {
+	padding: 16px 18px;
+	border: 1px solid var(--cof-border);
+	border-radius: var(--cof-radius);
+}
+.cof-landing .gform_wrapper .cof-consent .gfield_label { display: none; }
+.cof-landing .gform_wrapper .ginput_container_consent { display: flex; align-items: flex-start; gap: 10px; }
+.cof-landing .gform_wrapper .ginput_container_consent input[type="checkbox"] {
+	flex: 0 0 20px;
+	width: 20px; height: 20px;
+	margin: 2px 0 0;
+	accent-color: var(--cof-red);
+}
+.cof-landing .gform_wrapper .gfield_consent_label { font-size: .92rem; line-height: 1.45; color: #3A3537; }
+.cof-landing .gform_wrapper .gfield_consent_label a { color: var(--cof-red); font-weight: 700; }
+
+/* ---------- Botones ---------- */
+.cof-landing .gform_wrapper .gform_page_footer,
+.cof-landing .gform_wrapper .gform_footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 8px 0 0;
+	padding-top: 8px;
+	padding-bottom: 24px;
+	border: 0;
+}
+.cof-landing .gform_wrapper .gform_page_footer input[type="button"],
+.cof-landing .gform_wrapper .gform_page_footer input[type="submit"],
+.cof-landing .gform_wrapper .gform_footer input[type="submit"],
+.cof-landing .gform_wrapper .gform_page_footer button,
+.cof-landing .gform_wrapper .gform_footer button {
+	min-height: 50px;
+	margin: 0;
+	padding: 12px 28px;
+	border: 0;
+	border-radius: 999px;
+	font-family: var(--cof-font);
+	font-size: 1rem;
+	font-weight: 700;
+	letter-spacing: .01em;
+	line-height: 1;
+	cursor: pointer;
+	transition: background .15s ease, transform .1s ease, box-shadow .15s ease;
+}
+.cof-landing .gform_wrapper .gform_next_button,
+.cof-landing .gform_wrapper .gform_button {
+	margin-left: auto !important;
+	background: var(--cof-red);
+	color: var(--cof-white);
+	box-shadow: 0 10px 20px -8px rgba(227, 0, 65, .55);
+}
+.cof-landing .gform_wrapper .gform_button { text-transform: none; }
+.cof-landing .gform_wrapper .gform_next_button:hover,
+.cof-landing .gform_wrapper .gform_button:hover { background: var(--cof-red-dark); }
+.cof-landing .gform_wrapper .gform_next_button:active,
+.cof-landing .gform_wrapper .gform_button:active { transform: translateY(1px); }
+.cof-landing .gform_wrapper .gform_previous_button {
+	background: var(--cof-white);
+	color: var(--cof-ink);
+	box-shadow: inset 0 0 0 1.5px var(--cof-border);
+}
+.cof-landing .gform_wrapper .gform_previous_button:hover { box-shadow: inset 0 0 0 1.5px var(--cof-ink); }
+.cof-landing .gform_wrapper .gform_ajax_spinner { margin-left: 10px; }
+
+/* ---------- Errores ---------- */
+.cof-landing .gform_wrapper .gform_validation_errors {
+	margin: 0 0 20px;
+	padding: 12px 16px;
+	border: 1.5px solid var(--cof-red);
+	border-radius: var(--cof-radius);
+	background: var(--cof-red-50);
+	box-shadow: none;
+}
+.cof-landing .gform_wrapper .gform_validation_errors > h2,
+.cof-landing .gform_wrapper .gform_validation_errors .gform_submission_error {
+	margin: 0;
+	font-family: var(--cof-font);
+	font-size: .95rem;
+	font-weight: 700;
+	color: var(--cof-red-dark);
+}
+.cof-landing .gform_wrapper .gform_validation_errors .gform-icon { display: none; }
+.cof-landing .gform_wrapper .gfield_error { background-color: transparent; border: 0; }
+.cof-landing .gform_wrapper .cof-debt.gfield_error { background: var(--cof-tint); }
+.cof-landing .gform_wrapper .gfield_error input,
+.cof-landing .gform_wrapper .gfield_error select,
+.cof-landing .cof-live-error input { border-color: var(--cof-red); }
+.cof-landing .gform_wrapper .gfield_error .gfield_label { color: var(--cof-red-dark); }
+.cof-landing .gform_wrapper .gfield_validation_message,
+.cof-landing .gform_wrapper .validation_message,
+.cof-landing .cof-live-msg {
+	margin: 6px 0 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	font-size: .85rem;
+	font-weight: 600;
+	color: var(--cof-red-dark);
+}
+
+/* ---------- Confirmación ---------- */
+.cof-landing .gform_confirmation_wrapper { padding: 0; }
+.cof-landing .gform_confirmation_message { margin: 0; }
+.cof-landing .cof-thanks { padding: 44px 24px 24px; text-align: center; }
+.cof-landing .cof-thanks-badge {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 72px; height: 72px;
+	margin: 0 auto 18px;
+	border-radius: 50%;
+	background: var(--cof-red);
+	color: var(--cof-white);
+	font-size: 2rem;
+	font-weight: 700;
+	box-shadow: 0 0 0 8px var(--cof-red-50);
+}
+.cof-landing .cof-thanks h3 { margin: 0 0 8px; font-size: 1.7rem; font-weight: 700; color: var(--cof-ink); }
+.cof-landing .cof-thanks p { max-width: 440px; margin: 0 auto; font-size: 1rem; line-height: 1.5; color: var(--cof-muted); }
+
+/* ---------- Pie de contacto ---------- */
+.cof-contact {
+	margin: 8px 0 0;            /* pie a todo el ancho de la tarjeta */
+	padding: 20px 24px 24px;
+	border-top: 1px solid var(--cof-border);
+	border-radius: 0;
+	background: var(--cof-tint);
+}
+.cof-contact-title {
+	margin: 0 0 12px;
+	font-size: .88rem;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	color: var(--cof-ink);
+}
+.cof-contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cof-contact-item { display: block; text-decoration: none; color: inherit; }
+.cof-contact-item:hover .cof-contact-value { color: var(--cof-red); }
+.cof-contact-label {
+	display: block;
+	margin-bottom: 2px;
+	font-size: .72rem;
+	font-weight: 700;
+	letter-spacing: .05em;
+	text-transform: uppercase;
+	color: var(--cof-muted);
+}
+.cof-contact-value { font-size: 1rem; font-weight: 700; color: var(--cof-ink); word-break: break-word; transition: color .15s ease; }
+
+/* ---------- Seguridad frente a estilos del tema / WPBakery ---------- */
+.vc_row.cof-landing { margin-left: 0 !important; margin-right: 0 !important; }
+.cof-tarjeta .gform_wrapper,
+.cof-tarjeta form { width: 100% !important; max-width: 100% !important; margin: 0 !important; }
+.cof-tarjeta .gform_wrapper .gform_fields { grid-template-columns: repeat(12, minmax(0, 1fr)) !important; }
+.cof-tarjeta .gform_wrapper .gfield,
+.cof-tarjeta .gform_wrapper .ginput_container { min-width: 0; max-width: 100%; }
+.cof-tarjeta .gform_wrapper .gchoice label { white-space: normal; overflow-wrap: anywhere; }
+.cof-tarjeta p:empty, .cof-tarjeta > br { display: none; }
+
+/* Texto legal bajo la casilla de protección de datos (Descripción del campo) */
+.cof-landing .gform_wrapper .gfield_consent_description {
+	max-height: 140px;
+	overflow-y: auto;
+	margin: 10px 0 0 30px;
+	padding: 0;
+	border: 0;
+	background: none;
+	font-size: .8rem;
+	line-height: 1.45;
+	color: var(--cof-muted);
+	width: auto;
+}
+
+/* =====================================================================
+   MEJORAS DE CONVERSIÓN (elementos que añade el JS)
+   ===================================================================== */
+
+/* Cabecera con beneficio */
+.cof-landing .gform_heading { padding: 30px 28px 28px 72px; }
+.cof-landing .gform_heading::before { width: 210px; height: 320px; left: -160px; }
+.cof-landing .cof-eyebrow {
+	position: relative;
+	margin: 0 0 6px;
+	font-size: .78rem;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--cof-yellow);
+}
+.cof-landing .gform_wrapper .gform_heading .gform_title { font-size: 2.05rem; font-weight: 700; line-height: 1.1; }
+.cof-landing .cof-hero { position: relative; }
+.cof-landing .cof-hero-sub {
+	margin: 8px 0 14px;
+	font-size: 1.02rem;
+	line-height: 1.45;
+	color: rgba(255, 255, 255, .9);
+}
+.cof-landing .cof-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 7px 14px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, .16);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
+	color: var(--cof-white);
+	font-size: .9rem;
+	font-weight: 700;
+}
+.cof-landing .cof-badge span { color: var(--cof-yellow); font-weight: 700; }
+
+/* Selector 1-8 oculto: ahora se usa "+ Añadir otra deuda" */
+.cof-landing .gform_wrapper .cof-num { display: none !important; }
+
+/* Cabecera de cada deuda con "Quitar" */
+.cof-landing .gform_wrapper .cof-debt-title { position: relative; }
+.cof-landing .cof-remove-debt {
+	position: absolute;
+	right: 16px; top: 14px;
+	padding: 4px 10px;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--cof-muted);
+	font-size: .82rem;
+	font-weight: 600;
+	text-decoration: underline;
+	cursor: pointer;
+}
+.cof-landing .cof-remove-debt:hover { color: var(--cof-red); background: var(--cof-red-50); }
+
+/* Botón "+ Añadir otra deuda" */
+.cof-landing .cof-add-wrap {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	margin: 0 0 20px;
+}
+.cof-landing .cof-add-debt {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	min-height: 54px;
+	padding: 12px 16px;
+	border: 2px dashed var(--cof-red-100);
+	border-radius: var(--cof-radius);
+	background: var(--cof-white);
+	color: var(--cof-red);
+	font-size: 1rem;
+	font-weight: 700;
+	cursor: pointer;
+	transition: border-color .15s ease, background .15s ease;
+}
+.cof-landing .cof-add-debt span { font-size: 1.35rem; line-height: 1; }
+.cof-landing .cof-add-debt:hover { border-color: var(--cof-red); background: var(--cof-red-50); }
+.cof-landing .cof-add-count { font-size: .82rem; color: var(--cof-muted); }
+
+/* Totales: capital + cuota mensual */
+.cof-landing .cof-total.cof-total-doble { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; }
+.cof-landing .cof-total-item { display: flex; flex-direction: column; gap: 2px; padding: 16px 20px; }
+.cof-landing .cof-total-item--sec { border-left: 1px solid rgba(253, 193, 0, .55); }
+.cof-landing .cof-total-item .cof-total-label { font-size: .85rem; font-weight: 600; color: var(--cof-muted); }
+.cof-landing .cof-total-cuotas {
+	font-size: 1.35rem;
+	font-weight: 700;
+	color: var(--cof-ink);
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Textos de ayuda bajo los campos */
+.cof-landing .cof-hint {
+	margin-top: 6px;
+	font-size: .82rem;
+	line-height: 1.4;
+	color: var(--cof-muted);
+}
+.cof-landing .cof-debt .cof-hint { margin-bottom: 2px; }
+
+/* Aviso de protección de datos junto al botón final */
+.cof-landing .cof-secure {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 4px 0 0;
+	font-size: .82rem;
+	color: var(--cof-muted);
+}
+.cof-landing .cof-secure svg { flex: 0 0 auto; color: var(--cof-ok); }
+
+/* Confirmación: próximos pasos */
+.cof-landing .cof-next {
+	max-width: 480px;
+	margin: 22px auto 0;
+	padding: 16px 20px;
+	border-radius: var(--cof-radius);
+	background: var(--cof-tint);
+	text-align: left;
+}
+.cof-landing .cof-next-title {
+	margin: 0 0 8px !important;
+	font-size: .8rem !important;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	color: var(--cof-ink) !important;
+}
+.cof-landing .cof-next ol { margin: 0; padding-left: 20px; }
+.cof-landing .cof-next li { margin: 0 0 6px; font-size: .95rem; line-height: 1.45; color: var(--cof-ink); }
+.cof-landing .cof-next li:last-child { margin-bottom: 0; }
+
+/* Ajustes frente al tema: sin contador "0 of 60 max characters" y botones sin mayúsculas forzadas */
+.cof-landing .gform_wrapper .ginput_counter { display: none !important; }
+.cof-landing .cof-add-debt,
+.cof-landing .cof-remove-debt { text-transform: none !important; letter-spacing: normal !important; font-family: var(--cof-font) !important; }
+
+/* =====================================================================
+   PÁGINA COMPLETA: cabecera · franja de bienvenida · tarjeta · confianza · pie
+   ===================================================================== */
+
+/* Los bloques del HTML sin formato se ocultan hasta que el JS los coloca */
+.cof-src { display: none !important; }
+
+/* El título interno del formulario no se usa: la bienvenida va en la franja roja */
+.cof-tarjeta .gform_heading { display: none !important; }
+
+body:has(.cof-page) { background: #F6F3F4; overflow-x: hidden; }
+.cof-page {
+	position: relative;
+	width: 100vw;
+	margin-left: calc(50% - 50vw);
+	background: #F6F3F4;
+	font-family: var(--cof-font);
+	color: var(--cof-ink);
+	-webkit-font-smoothing: antialiased;
+}
+.cof-page *, .cof-page *::before, .cof-page *::after { box-sizing: border-box; }
+.cof-page p, .cof-page h1, .cof-page a, .cof-page span, .cof-page strong { font-family: var(--cof-font) !important; }
+
+/* ---------- Cabecera ---------- */
+.cof-site-header {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	background: var(--cof-white);
+	border-bottom: 1px solid var(--cof-border);
+}
+.cof-site-header__in {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	max-width: 1120px;
+	height: 68px;
+	margin: 0 auto;
+	padding: 0 24px;
+}
+.cof-site-logo { display: inline-flex; align-items: center; }
+.cof-site-logo__img { display: block; height: 34px; width: auto; }
+.cof-site-logo__img[src=""] { display: none; }
+.cof-site-logo__img:not([src=""]) + .cof-site-logo__txt { display: none; }
+.cof-site-logo__txt { font-size: 1.6rem; font-weight: 700; letter-spacing: -.02em; color: var(--cof-red); }
+.cof-site-phone {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 14px;
+	border-radius: 999px;
+	background: var(--cof-red-50);
+	color: var(--cof-ink);
+	text-decoration: none !important;
+	transition: background .15s ease;
+}
+.cof-site-phone:hover { background: var(--cof-red-100); }
+.cof-site-phone svg { color: var(--cof-red); }
+.cof-site-phone__label { font-size: .88rem; color: var(--cof-muted); }
+.cof-site-phone strong { font-size: 1.02rem; font-weight: 700; color: var(--cof-red); white-space: nowrap; }
+
+/* ---------- Franja de bienvenida ---------- */
+.cof-hero-band {
+	position: relative;
+	overflow: hidden;
+	background: var(--cof-red);
+	color: var(--cof-white);
+}
+.cof-hero-band::before {
+	content: "";
+	position: absolute;
+	left: -210px; top: 50%;
+	width: 320px; height: 560px;
+	transform: translateY(-50%);
+	border-radius: 50%;
+	background: var(--cof-yellow);
+}
+.cof-hero-band__in {
+	position: relative;
+	max-width: 880px;
+	margin: 0 auto;
+	padding: 48px 24px 128px;
+}
+.cof-page .cof-hero-hello { margin: 0 0 6px; font-size: 1.1rem; font-weight: 600; color: var(--cof-yellow); }
+.cof-page .cof-hero-title {
+	margin: 0;
+	font-size: 2.4rem;
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: -.01em;
+	color: var(--cof-white);
+}
+.cof-page .cof-hero-text {
+	max-width: 560px;
+	margin: 12px 0 18px;
+	font-size: 1.1rem;
+	line-height: 1.5;
+	color: rgba(255, 255, 255, .92);
+}
+.cof-page .cof-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 7px 14px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, .16);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
+	color: var(--cof-white);
+	font-size: .92rem;
+	font-weight: 700;
+}
+.cof-page .cof-badge span { color: var(--cof-yellow); }
+
+/* ---------- Tarjeta sobre la franja ---------- */
+.cof-main {
+	position: relative;
+	z-index: 2;
+	max-width: 912px;
+	margin: -96px auto 0;
+	padding: 0 16px;
+}
+.cof-main .cof-tarjeta { margin: 0 auto; }
+
+/* ---------- Paso 1: cómo funciona ---------- */
+.cof-landing .cof-how { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 14px; }
+.cof-landing .cof-how li { display: flex; align-items: flex-start; gap: 14px; margin: 0; }
+.cof-landing .cof-how-n {
+	flex: 0 0 36px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px; height: 36px;
+	border-radius: 50%;
+	background: var(--cof-red-50);
+	color: var(--cof-red);
+	font-weight: 700;
+}
+.cof-landing .cof-how strong { display: block; font-size: 1.05rem; font-weight: 700; color: var(--cof-ink); }
+.cof-landing .cof-how p { margin: 2px 0 0; font-size: .95rem; line-height: 1.45; color: var(--cof-muted); }
+.cof-landing .cof-tip {
+	margin-top: 22px;
+	padding: 14px 18px;
+	border-left: 4px solid var(--cof-yellow);
+	border-radius: 0 var(--cof-radius) var(--cof-radius) 0;
+	background: var(--cof-yellow-50);
+}
+.cof-landing .cof-tip p { margin: 0; font-size: .95rem; line-height: 1.5; color: var(--cof-ink); }
+.cof-landing .cof-tip .cof-tip-title {
+	margin-bottom: 4px;
+	font-size: .78rem;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+
+/* ---------- Franja de confianza ---------- */
+.cof-trust {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	max-width: 880px;
+	margin: 24px auto 48px;
+}
+.cof-trust__item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 14px 16px;
+	border: 1px solid var(--cof-border);
+	border-radius: var(--cof-radius);
+	background: var(--cof-white);
+	color: var(--cof-ink) !important;
+	font-size: .92rem;
+	font-weight: 600;
+	line-height: 1.3;
+	text-decoration: none !important;
+}
+.cof-trust__item svg { flex: 0 0 auto; color: var(--cof-red); }
+
+/* ---------- Pie ---------- */
+.cof-site-footer { background: var(--cof-ink); color: rgba(255, 255, 255, .72); }
+.cof-site-footer__in { max-width: 1120px; margin: 0 auto; padding: 40px 24px 28px; }
+.cof-foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.cof-foot-col a {
+	display: block;
+	margin: 0 0 8px;
+	color: var(--cof-white) !important;
+	font-size: .95rem;
+	text-decoration: none !important;
+}
+.cof-foot-col a:hover { text-decoration: underline !important; }
+.cof-page .cof-foot-title {
+	margin: 0 0 12px;
+	font-size: .78rem;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--cof-yellow);
+}
+.cof-page .cof-foot-legal {
+	margin: 28px 0 0;
+	padding-top: 20px;
+	border-top: 1px solid rgba(255, 255, 255, .14);
+	font-size: .78rem;
+	line-height: 1.6;
+	color: rgba(255, 255, 255, .6);
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 640px) {
+	.cof-landing:not(.cof-tarjeta) { padding: 12px 0; }
+	/* MÓVIL: la tarjeta ocupa el 100% del ancho de la pantalla, aunque el tema tenga márgenes */
+	.cof-tarjeta {
+		width: 100vw;
+		max-width: 100vw;
+		margin-left: calc(50% - 50vw);
+		margin-right: calc(50% - 50vw);
+		border-radius: 0;
+		box-shadow: none;
+	}
+	.cof-landing .gform_wrapper .gform_body,
+	.cof-landing .gform_wrapper .gform_page_footer,
+	.cof-landing .gform_wrapper .gform_footer { padding-left: 16px; padding-right: 16px; }
+	.cof-landing .gform_wrapper .gf_step:not(.gf_step_active) .gf_step_label { display: none; }
+	.cof-landing .gform_wrapper .gf_step:not(.gf_step_active) { padding-right: 6px; }
+	.cof-landing .gform_wrapper .cof-debt,
+	.cof-landing .gform_wrapper .cof-debt-title { padding-left: 14px; padding-right: 14px; }
+	.cof-landing .cof-dias .gfield_checkbox { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.cof-landing .cof-tramos .gfield_checkbox { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.cof-landing .cof-total { flex-direction: column; align-items: flex-start; gap: 2px; }
+	.cof-landing .cof-total.cof-total-doble { grid-template-columns: 1fr; }
+	.cof-landing .cof-total-item { padding: 14px 16px; }
+	.cof-landing .cof-total-item--sec { border-left: 0; border-top: 1px solid rgba(253, 193, 0, .55); }
+	.cof-landing .gform_heading { padding: 22px 18px 22px 54px; }
+	.cof-landing .gform_wrapper .gform_heading .gform_title { font-size: 1.6rem; }
+	.cof-landing .cof-hero-sub { font-size: .95rem; margin-bottom: 12px; }
+	.cof-landing .cof-badge { font-size: .82rem; padding: 6px 12px; }
+	.cof-landing .cof-remove-debt { right: 8px; top: 12px; }
+	.cof-contact { padding: 18px 16px 22px; }
+	.cof-contact-grid { grid-template-columns: 1fr; }
+	.cof-landing .gform_wrapper .gform_page_footer input[type="button"],
+	.cof-landing .gform_wrapper .gform_page_footer input[type="submit"] { padding: 12px 20px; }
+}
+
+/* ---------- Móvil: página completa ---------- */
+@media (max-width: 640px) {
+	.cof-site-header__in { height: 58px; padding: 0 16px; }
+	.cof-site-logo__img { height: 28px; }
+	.cof-site-phone { padding: 7px 12px; }
+	.cof-site-phone__label { display: none; }
+	.cof-hero-band::before { left: -260px; width: 300px; }
+	.cof-hero-band__in { padding: 28px 18px 76px 34px; }
+	.cof-page .cof-hero-title { font-size: 1.75rem; }
+	.cof-page .cof-hero-text { font-size: 1rem; margin: 10px 0 14px; }
+	.cof-page .cof-badge { font-size: .84rem; padding: 6px 12px; }
+	.cof-main { margin-top: -48px; padding: 0; }
+	.cof-main .cof-tarjeta { border-radius: 20px 20px 0 0; }
+	.cof-trust { grid-template-columns: 1fr; gap: 8px; margin: 16px 16px 32px; }
+	.cof-foot-cols { grid-template-columns: 1fr; }
+	.cof-site-footer__in { padding: 32px 18px 24px; }
+}
+
+/* =====================================================================
+   CARTA GRÁFICA COFIDIS.ES
+   Titillium · rojo #D61E38 · títulos en 600 · etiquetas como preguntas ·
+   radios de 4 px en campos y botones, 12 px en tarjetas · pie claro
+   ===================================================================== */
+
+/* Títulos en 600, como cofidis.es */
+.cof-page .cof-hero-title,
+.cof-landing .cof-step-title,
+.cof-landing .gform_wrapper .cof-debt-title .gsection_title,
+.cof-landing .cof-thanks h3,
+.cof-landing .cof-how strong { font-weight: 600; }
+.cof-page .cof-hero-title { font-size: 2.6rem; line-height: 1.15; }
+
+/* Etiquetas como en el simulador de cofidis.es: frase normal, negrita, sin mayúsculas */
+.cof-landing .gform_wrapper .gfield_label,
+.cof-landing .gform_wrapper legend.gfield_label {
+	font-size: 1.05rem;
+	font-weight: 600;
+	letter-spacing: normal;
+	text-transform: none;
+	color: var(--cof-ink);
+}
+.cof-landing .gform_wrapper .gfield_error .gfield_label { color: var(--cof-red-dark); }
+
+/* Campos: borde gris 1 px, radio 4 px, fondo crema al enfocar como en cofidis.es */
+.cof-landing .gform_wrapper input[type="text"],
+.cof-landing .gform_wrapper input[type="tel"],
+.cof-landing .gform_wrapper input[type="email"],
+.cof-landing .gform_wrapper input[type="number"],
+.cof-landing .gform_wrapper select {
+	border: 1px solid #BCBCBC;
+	border-radius: 4px;
+	font-weight: 400;
+	color: var(--cof-ink);
+}
+.cof-landing .gform_wrapper input:focus,
+.cof-landing .gform_wrapper select:focus {
+	border-color: var(--cof-red);
+	box-shadow: 0 0 0 3px rgba(214, 30, 56, .14);
+}
+
+/* Opciones (medio, Sí/No): rectangulares, la marcada con círculo rojo y ✓ como el simulador */
+.cof-landing .gform_wrapper .cof-toggle .gchoice label,
+.cof-landing .gform_wrapper .cof-pills .gchoice label {
+	border: 1px solid #BCBCBC;
+	border-radius: 4px;
+	font-weight: 600;
+}
+.cof-landing .gform_wrapper .cof-toggle .gchoice label::before {
+	content: "";
+	flex: 0 0 20px;
+	width: 20px; height: 20px;
+	border: 2px solid #141414;
+	border-radius: 50%;
+	background: var(--cof-white);
+}
+.cof-landing .gform_wrapper .cof-toggle .gchoice input:checked + label::before {
+	border-color: var(--cof-red);
+	background: var(--cof-red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 13px no-repeat;
+}
+.cof-landing .gform_wrapper .cof-toggle .gchoice input:checked + label,
+.cof-landing .gform_wrapper .cof-pills .gchoice input:checked + label {
+	border-color: var(--cof-red);
+	background: var(--cof-red-50);
+	color: var(--cof-ink);
+	box-shadow: 0 0 0 1px var(--cof-red) inset;
+}
+
+/* Botones: rectangulares 4 px, peso 600, sin sombra; "Anterior" en rosa claro como "Mis solicitudes" */
+.cof-landing .gform_wrapper .gform_page_footer input[type="button"],
+.cof-landing .gform_wrapper .gform_page_footer input[type="submit"],
+.cof-landing .gform_wrapper .gform_footer input[type="submit"],
+.cof-landing .gform_wrapper .gform_page_footer button,
+.cof-landing .gform_wrapper .gform_footer button {
+	min-height: 48px;
+	padding: 12px 28px;
+	border-radius: 4px;
+	font-size: 1.05rem;
+	font-weight: 600;
+}
+.cof-landing .gform_wrapper .gform_next_button,
+.cof-landing .gform_wrapper .gform_button { box-shadow: none; }
+.cof-landing .gform_wrapper .gform_previous_button {
+	background: var(--cof-red-50);
+	color: var(--cof-red);
+	box-shadow: none;
+}
+.cof-landing .gform_wrapper .gform_previous_button:hover { background: #F8DDE1; box-shadow: none; }
+
+/* Pasos */
+.cof-landing .gform_wrapper .gf_page_steps { background: var(--cof-white); }
+.cof-landing .gform_wrapper .gf_step { border-radius: 4px; font-weight: 600; }
+
+/* Tarjeta con la sombra de la tarjeta del simulador */
+.cof-tarjeta { border-radius: 12px; box-shadow: 0 16px 48px rgba(0, 0, 0, .176); }
+
+/* Bloques internos */
+.cof-landing .gform_wrapper .cof-debt-title,
+.cof-landing .gform_wrapper .cof-debt { background: var(--cof-tint); }
+.cof-landing .gform_wrapper .cof-debt-title { border-radius: 8px 8px 0 0; }
+.cof-landing .gform_wrapper .cof-debt.cof-last { border-radius: 0 0 8px 8px; }
+.cof-landing .gform_wrapper .cof-debt-title .gsection_title { color: var(--cof-ink); }
+.cof-landing .gform_wrapper .cof-debt-title .gsection_title::before { background: var(--cof-red); box-shadow: 0 0 0 4px var(--cof-red-50); }
+.cof-landing .cof-notice { border-radius: 0 8px 8px 0; }
+.cof-landing .cof-total { border: 1px solid var(--cof-border); border-radius: 8px; background: var(--cof-yellow-50); }
+.cof-landing .cof-total-item--sec { border-left-color: var(--cof-border); }
+.cof-landing .cof-total-amount { font-weight: 700; }
+.cof-landing .cof-tip { border-left-color: var(--cof-red); border-radius: 0 8px 8px 0; }
+.cof-landing .gform_wrapper .cof-consent { border-radius: 8px; }
+.cof-landing .cof-add-debt { border-radius: 4px; border: 1px dashed var(--cof-red); }
+.cof-landing .cof-how-n { background: var(--cof-red); color: var(--cof-white); }
+.cof-landing .cof-thanks-badge { box-shadow: 0 0 0 8px var(--cof-red-50); }
+.cof-landing .cof-next { border-radius: 8px; }
+
+/* Cabecera: blanca con la barra roja superior de cofidis.es */
+.cof-site-header { border-top: 6px solid var(--cof-red); border-bottom: 1px solid #E5E5E5; }
+.cof-site-phone { border-radius: 4px; }
+.cof-site-phone strong { font-weight: 600; }
+
+/* Franja de bienvenida: rojo liso, sin el arco amarillo (cofidis.es no lo usa) */
+.cof-hero-band::before { display: none; }
+.cof-page .cof-hero-hello { color: rgba(255, 255, 255, .85); font-weight: 600; }
+.cof-page .cof-badge { border-radius: 4px; background: var(--cof-white); box-shadow: none; color: var(--cof-red); font-weight: 600; }
+.cof-page .cof-badge span { color: var(--cof-red); }
+
+/* Franja de confianza */
+.cof-trust__item { border-color: #E5E5E5; border-radius: 8px; }
+
+/* Pie claro como cofidis.es: fondo blanco, enlaces grises en 600 */
+.cof-site-footer { background: var(--cof-white); border-top: 1px solid #E5E5E5; color: var(--cof-muted); }
+.cof-foot-col a { color: var(--cof-muted) !important; font-weight: 600; }
+.cof-foot-col a:hover { color: var(--cof-red) !important; text-decoration: none !important; }
+.cof-page .cof-foot-title { color: var(--cof-ink); font-size: .95rem; font-weight: 600; letter-spacing: normal; text-transform: none; }
+.cof-page .cof-foot-legal { border-top-color: #E5E5E5; color: var(--cof-muted); }
+.cof-page { background: #F5F5F5; }
+body:has(.cof-page) { background: #F5F5F5; }
+
+@media (max-width: 640px) {
+	.cof-page .cof-hero-title { font-size: 1.9rem; }
+	.cof-main .cof-tarjeta { border-radius: 12px 12px 0 0; }
+	.cof-site-header { border-top-width: 4px; }
+}
+
+/* =====================================================================
+   PALETA CÁLIDA (60 % neutros cálidos · 30 % melocotón y arena · 10 % rojo Cofidis)
+   El rojo se reserva para: botón principal, paso actual, importes, arco de marca,
+   saludo, opción marcada, iconos y enlaces.
+   ===================================================================== */
+
+/* Página y franja de bienvenida: rojo Cofidis con el arco amarillo de marca (como el PDF) */
+.cof-page, body:has(.cof-page) { background: #F8F2EE; }
+.cof-hero-band { background: var(--cof-red); color: var(--cof-white); }
+.cof-hero-band::before {
+	display: block;
+	left: -230px;
+	width: 340px; height: 600px;
+	background: #FDC100;
+}
+.cof-hero-band__in { padding-left: 48px; }
+.cof-page .cof-hero-hello { color: #FDC100; font-weight: 600; }
+.cof-page .cof-hero-title { color: var(--cof-white); font-weight: 600; }
+.cof-page .cof-hero-text { color: rgba(255, 255, 255, .92); }
+.cof-page .cof-badge { border-radius: 8px; background: rgba(255, 255, 255, .16); color: var(--cof-white); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
+.cof-page .cof-badge span { color: #FDC100; }
+
+/* Cabecera */
+.cof-site-header { border-top: 5px solid var(--cof-red); border-bottom-color: #EFE6E1; }
+.cof-site-phone { border-radius: 8px; background: #FFF4F1; }
+
+/* Tarjeta */
+.cof-tarjeta { border-radius: 16px; box-shadow: 0 18px 44px -18px rgba(90, 40, 30, .22), 0 2px 6px rgba(90, 40, 30, .05); }
+
+/* Pasos: hecho = melocotón, actual = rojo, pendiente = neutro */
+.cof-landing .gform_wrapper .gf_page_steps { background: var(--cof-white); border-bottom-color: #EFE6E1; }
+.cof-landing .gform_wrapper .gf_step { border-radius: 8px; border-color: #EFE6E1; background: #F6F1EE; color: var(--cof-muted); }
+.cof-landing .gform_wrapper .gf_step_number { background: var(--cof-white); }
+.cof-landing .gform_wrapper .gf_step_active { background: var(--cof-red); border-color: var(--cof-red); color: var(--cof-white); }
+.cof-landing .gform_wrapper .gf_step_completed { background: #F7E6E0; border-color: #F7E6E0; color: #9A3A2E; }
+.cof-landing .gform_wrapper .gf_step_completed .gf_step_number { background: #9A3A2E; }
+
+/* Campos */
+.cof-landing .gform_wrapper input[type="text"],
+.cof-landing .gform_wrapper input[type="tel"],
+.cof-landing .gform_wrapper input[type="email"],
+.cof-landing .gform_wrapper input[type="number"],
+.cof-landing .gform_wrapper select { border: 1px solid #DCD1CB; border-radius: 8px; }
+.cof-landing .gform_wrapper input:focus,
+.cof-landing .gform_wrapper select:focus { border-color: var(--cof-red); box-shadow: 0 0 0 3px rgba(214, 30, 56, .12); }
+
+/* Opciones: marcada con borde rojo y fondo melocotón */
+.cof-landing .gform_wrapper .cof-toggle .gchoice label,
+.cof-landing .gform_wrapper .cof-pills .gchoice label { border: 1px solid #DCD1CB; border-radius: 8px; }
+.cof-landing .gform_wrapper .cof-toggle .gchoice label::before { border-color: #8A7F7A; }
+.cof-landing .gform_wrapper .cof-toggle .gchoice input:checked + label,
+.cof-landing .gform_wrapper .cof-pills .gchoice input:checked + label {
+	border-color: var(--cof-red);
+	background: #FFF4F1;
+	color: var(--cof-ink);
+	box-shadow: 0 0 0 1px var(--cof-red) inset;
+}
+
+/* Botones: principal rojo; secundario neutro cálido */
+.cof-landing .gform_wrapper .gform_page_footer input[type="button"],
+.cof-landing .gform_wrapper .gform_page_footer input[type="submit"],
+.cof-landing .gform_wrapper .gform_footer input[type="submit"],
+.cof-landing .gform_wrapper .gform_page_footer button,
+.cof-landing .gform_wrapper .gform_footer button { border-radius: 8px; }
+.cof-landing .gform_wrapper .gform_next_button,
+.cof-landing .gform_wrapper .gform_button { box-shadow: 0 8px 18px -8px rgba(214, 30, 56, .55); }
+.cof-landing .gform_wrapper .gform_previous_button { background: #F4EFEC; color: var(--cof-ink); }
+.cof-landing .gform_wrapper .gform_previous_button:hover { background: #ECE4DF; }
+
+/* Bloques internos */
+.cof-landing .gform_wrapper .cof-debt-title,
+.cof-landing .gform_wrapper .cof-debt { background: var(--cof-tint); }
+.cof-landing .gform_wrapper .cof-debt-title { border-radius: 12px 12px 0 0; }
+.cof-landing .gform_wrapper .cof-debt.cof-last { border-radius: 0 0 12px 12px; }
+.cof-landing .gform_wrapper .cof-debt-title .gsection_title::before { background: var(--cof-red); box-shadow: 0 0 0 4px #FDE3DD; }
+.cof-landing .cof-notice { background: #FFF4F1; border-left-color: var(--cof-red); border-radius: 0; }
+.cof-landing .cof-tip { background: #FFF6EA; border-left-color: #E8836F; border-radius: 0; }
+.cof-landing .cof-how-n { background: #FDE3DD; color: var(--cof-red); }
+.cof-landing .cof-total { background: #FFF6EA; border: 1px solid #F3E3CC; border-radius: 12px; }
+.cof-landing .cof-total-item--sec { border-left-color: #F3E3CC; }
+.cof-landing .cof-total-amount { color: var(--cof-red); }
+.cof-landing .cof-add-debt { border: 1.5px dashed #E8A193; border-radius: 8px; color: var(--cof-red); }
+.cof-landing .cof-add-debt:hover { border-color: var(--cof-red); background: #FFF4F1; }
+.cof-landing .gform_wrapper .cof-consent { border-radius: 12px; border-color: #EFE6E1; }
+.cof-landing .cof-next { background: #FBF7F4; border-radius: 12px; }
+
+/* Errores: rojo oscuro, distinto del rojo de los botones */
+.cof-landing .gform_wrapper .gform_validation_errors { border-color: #A8201A; background: #FDF0EE; border-radius: 12px; }
+.cof-landing .gform_wrapper .gform_validation_errors > h2,
+.cof-landing .gform_wrapper .gform_validation_errors .gform_submission_error { color: #A8201A; }
+.cof-landing .gform_wrapper .gfield_error input,
+.cof-landing .gform_wrapper .gfield_error select,
+.cof-landing .cof-live-error input { border-color: #A8201A; }
+.cof-landing .gform_wrapper .gfield_validation_message,
+.cof-landing .gform_wrapper .validation_message,
+.cof-landing .cof-live-msg { color: #A8201A; }
+.cof-landing .gform_wrapper .gfield_validation_message::before,
+.cof-landing .gform_wrapper .validation_message::before,
+.cof-landing .cof-live-msg::before { content: "⚠ "; }
+
+/* Confianza y pie */
+.cof-trust__item { border-color: #EFE6E1; border-radius: 12px; }
+.cof-site-footer { background: var(--cof-white); border-top-color: #EFE6E1; }
+.cof-page .cof-foot-legal { border-top-color: #EFE6E1; }
+
+@media (max-width: 640px) {
+	.cof-hero-band::before { left: -322px; }
+	.cof-hero-band__in { padding-left: 36px; }
+	.cof-main .cof-tarjeta { border-radius: 16px 16px 0 0; }
+}
+
+/* =====================================================================
+   PASO 1 · "ES MUY FÁCIL": 3 pasos sobrios, un solo estilo de icono
+   ===================================================================== */
+.cof-landing .cof-inicio .cof-step-title { font-size: 1.6rem; }
+.cof-landing .cof-steps3 {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px;
+	margin: 22px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.cof-landing .cof-steps3 li {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin: 0;
+	padding: 18px;
+	border: 1px solid #EFE6E1;
+	border-radius: 12px;
+	background: var(--cof-white);
+}
+.cof-landing .cof-steps3-ico {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 44px;
+	width: 44px; height: 44px;
+	border-radius: 10px;
+	background: #FFF1EE;
+	color: var(--cof-red);
+}
+.cof-landing .cof-steps3-txt { display: flex; flex-direction: column; gap: 2px; }
+.cof-landing .cof-steps3-txt small {
+	font-size: .75rem;
+	font-weight: 600;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	color: var(--cof-red);
+}
+.cof-landing .cof-steps3-txt strong { font-size: 1.05rem; font-weight: 600; line-height: 1.3; color: var(--cof-ink); }
+.cof-landing .cof-steps3-txt > span { font-size: .9rem; line-height: 1.4; color: var(--cof-muted); }
+
+.cof-landing .cof-easy {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 22px;
+	margin: 20px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.cof-landing .cof-easy li {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	font-size: .9rem;
+	color: var(--cof-muted);
+}
+.cof-landing .cof-easy li::before {
+	content: "";
+	flex: 0 0 16px;
+	width: 16px; height: 16px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D61E38' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+
+@media (max-width: 640px) {
+	.cof-landing .cof-inicio .cof-step-title { font-size: 1.4rem; }
+	.cof-landing .cof-steps3 {
+		grid-template-columns: 1fr;
+		gap: 0;
+		border: 1px solid #EFE6E1;
+		border-radius: 12px;
+		overflow: hidden;
+	}
+	.cof-landing .cof-steps3 li {
+		flex-direction: row;
+		align-items: center;
+		gap: 14px;
+		padding: 14px 16px;
+		border: 0;
+		border-radius: 0;
+	}
+	.cof-landing .cof-steps3 li + li { border-top: 1px solid #EFE6E1; }
+	.cof-landing .cof-steps3-ico { flex-basis: 40px; width: 40px; height: 40px; }
+	.cof-landing .cof-easy { flex-direction: column; gap: 6px; }
+}
+
+/* =====================================================================
+   FACILIDAD (revisión UX): aviso neutro, botones de tipo, € en el campo,
+   interruptor "Incluir", resumen en una frase, +34, papelera, barra fija móvil
+   ===================================================================== */
+
+/* Aviso informativo neutro */
+.cof-landing .cof-notice.cof-notice--info {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	padding: 14px 16px;
+	border: 1px solid #EFE6E1;
+	border-left: 1px solid #EFE6E1;
+	border-radius: 12px;
+	background: #FBF7F4;
+}
+.cof-landing .cof-notice--info svg { flex: 0 0 20px; margin-top: 1px; color: var(--cof-muted); }
+.cof-landing .cof-notice--info p { font-size: .92rem; color: var(--cof-ink); }
+.cof-landing .cof-notice--info p::before { content: none; }
+.cof-landing .cof-notice--info p + p { margin-top: 6px; }
+
+/* Tipo de deuda: 4 botones con icono */
+.cof-landing .gform_wrapper .cof-sel-oculto {
+	position: absolute !important;
+	width: 1px; height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+.cof-landing .cof-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.cof-landing .cof-tile {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 84px;
+	padding: 12px 6px;
+	border: 1px solid #DCD1CB;
+	border-radius: 10px;
+	background: var(--cof-white);
+	color: var(--cof-ink);
+	font-family: var(--cof-font) !important;
+	font-size: .9rem;
+	font-weight: 500;
+	line-height: 1.2;
+	text-align: center;
+	text-transform: none !important;
+	letter-spacing: normal !important;
+	cursor: pointer;
+	transition: border-color .15s ease, background .15s ease;
+}
+.cof-landing .cof-tile svg { color: var(--cof-muted); }
+.cof-landing .cof-tile:hover { border-color: #B9ABA4; }
+.cof-landing .cof-tile[aria-checked="true"] { border-color: var(--cof-red); background: #FFF4F1; box-shadow: 0 0 0 1px var(--cof-red) inset; }
+.cof-landing .cof-tile[aria-checked="true"] svg { color: var(--cof-red); }
+.cof-landing .cof-tile:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(214, 30, 56, .2); }
+.cof-landing .gfield_error .cof-tile { border-color: #A8201A; }
+
+/* Importes con € dentro del campo */
+.cof-landing .cof-money { position: relative; display: block; }
+.cof-landing .gform_wrapper .cof-money input { padding-right: 64px; }
+.cof-landing .cof-money-suf {
+	position: absolute;
+	right: 14px; top: 50%;
+	transform: translateY(-50%);
+	font-size: .95rem;
+	color: var(--cof-muted);
+	pointer-events: none;
+}
+
+/* Interruptor "Incluir en el estudio" */
+.cof-landing .gform_wrapper .cof-has-switch > legend,
+.cof-landing .gform_wrapper .cof-has-switch > .gfield_label,
+.cof-landing .gform_wrapper .cof-has-switch .ginput_container { display: none !important; }
+.cof-landing .cof-switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 4px 0;
+	border: 0;
+	background: none;
+	color: var(--cof-ink);
+	font-family: var(--cof-font) !important;
+	font-size: .98rem;
+	font-weight: 500;
+	text-transform: none !important;
+	cursor: pointer;
+}
+.cof-landing .cof-switch-track {
+	position: relative;
+	flex: 0 0 44px;
+	width: 44px; height: 26px;
+	border-radius: 999px;
+	background: #CFC4BE;
+	transition: background .15s ease;
+}
+.cof-landing .cof-switch-knob {
+	position: absolute;
+	top: 3px; left: 3px;
+	width: 20px; height: 20px;
+	border-radius: 50%;
+	background: var(--cof-white);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+	transition: transform .15s ease;
+}
+.cof-landing .cof-switch[aria-checked="true"] .cof-switch-track { background: var(--cof-red); }
+.cof-landing .cof-switch[aria-checked="true"] .cof-switch-knob { transform: translateX(18px); }
+.cof-landing .cof-switch:focus-visible .cof-switch-track { box-shadow: 0 0 0 3px rgba(214, 30, 56, .2); }
+.cof-landing .gform_wrapper .cof-debt-title.cof-excluida .gsection_title { color: var(--cof-muted); }
+.cof-landing .gform_wrapper .cof-debt-title.cof-excluida .gsection_title::after {
+	content: "No incluida";
+	margin-left: 4px;
+	padding: 2px 8px;
+	border-radius: 6px;
+	background: #F4EFEC;
+	font-size: .75rem;
+	font-weight: 500;
+	color: var(--cof-muted);
+}
+
+/* "Quitar" con papelera */
+.cof-landing .cof-remove-debt {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 10px;
+	border: 1px solid #E5DCD7;
+	border-radius: 8px;
+	background: var(--cof-white);
+	color: var(--cof-muted);
+	font-size: .85rem;
+	text-decoration: none;
+}
+.cof-landing .cof-remove-debt:hover { border-color: var(--cof-red); color: var(--cof-red); background: var(--cof-white); }
+.cof-landing .cof-remove-debt[style*="none"] { display: none !important; }
+
+/* Resumen en una frase */
+.cof-landing .cof-total.cof-total-frase { display: block; padding: 16px 20px; }
+.cof-landing .cof-sum { margin: 0; font-size: 1.02rem; line-height: 1.55; color: var(--cof-ink); }
+.cof-landing .cof-sum strong { font-weight: 600; }
+.cof-landing .cof-sum .cof-sum-total { color: var(--cof-red); }
+.cof-landing .cof-sum-nota { font-size: .88rem; color: var(--cof-muted); }
+
+/* Móvil con +34 */
+.cof-landing .cof-prefix { position: relative; display: block; }
+.cof-landing .cof-prefix-txt {
+	position: absolute;
+	left: 1px; top: 1px; bottom: 1px;
+	display: flex;
+	align-items: center;
+	padding: 0 12px;
+	border-right: 1px solid #E5DCD7;
+	border-radius: 8px 0 0 8px;
+	background: #FBF7F4;
+	font-size: 1rem;
+	color: var(--cof-ink);
+	pointer-events: none;
+}
+.cof-landing .gform_wrapper .cof-prefix input { padding-left: 64px; }
+
+/* 10 · Accesibilidad: campos a 16 px (evita el zoom en iPhone) y toques de 48 px */
+.cof-landing .gform_wrapper input, .cof-landing .gform_wrapper select { font-size: 16px !important; }
+.cof-landing .gform_wrapper input[type="text"],
+.cof-landing .gform_wrapper input[type="tel"],
+.cof-landing .gform_wrapper input[type="email"],
+.cof-landing .gform_wrapper select { min-height: 50px; }
+
+/* Barra fija móvil (paso 2) */
+.cof-sticky { display: none; }
+@media (max-width: 640px) {
+	.cof-sticky {
+		position: fixed;
+		left: 0; right: 0; bottom: 0;
+		z-index: 60;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+		border-top: 1px solid #EFE6E1;
+		background: rgba(255, 255, 255, .97);
+		box-shadow: 0 -8px 24px rgba(90, 40, 30, .1);
+		font-family: 'Outfit', 'Segoe UI', Arial, sans-serif;
+		transform: translateY(110%);
+		transition: transform .2s ease;
+	}
+	.cof-sticky:not(.cof-sticky--on) { visibility: hidden; transition: transform .2s ease, visibility 0s .2s; }
+	.cof-sticky.cof-sticky--on { transform: translateY(0); visibility: visible; }
+	.cof-sticky-info { display: flex; flex-direction: column; min-width: 0; }
+	.cof-sticky-total { font-size: 1.15rem; font-weight: 600; color: #D61E38; }
+	.cof-sticky-sub { font-size: .8rem; color: #6F6662; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.cof-sticky-btn {
+		flex: 0 0 auto;
+		min-height: 48px;
+		padding: 12px 22px;
+		border: 0;
+		border-radius: 8px;
+		background: #D61E38;
+		color: #fff;
+		font-family: 'Outfit', 'Segoe UI', Arial, sans-serif !important;
+		font-size: 1rem;
+		font-weight: 600;
+		text-transform: none !important;
+	}
+	html.cof-sticky-activa body { padding-bottom: 76px; }
+
+	.cof-landing .cof-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.cof-landing .cof-tile { flex-direction: row; justify-content: flex-start; min-height: 56px; padding: 10px 12px; text-align: left; }
+	.cof-landing .cof-remove-debt span { display: none; }
+}
+
+/* Plazo y fecha de inicio: mes y año siempre lado a lado, alineados abajo */
+.cof-landing .gform_wrapper .cof-inicio-mes,
+.cof-landing .gform_wrapper .cof-inicio-anio { align-self: end; }
+@media (max-width: 640px) {
+	.cof-landing .gform_wrapper .gform_fields .cof-inicio-mes,
+	.cof-landing .gform_wrapper .gform_fields .cof-inicio-anio { grid-column: span 6 !important; }
+	.cof-landing .gform_wrapper .cof-inicio-mes { padding-right: 6px; }
+	.cof-landing .gform_wrapper .cof-inicio-anio { padding-left: 6px; }
+}
+
+/* =====================================================================
+   BLINDAJE FRENTE AL TEMA (netbee-superhero)
+   ===================================================================== */
+
+/* El tema pone un punto rojo a todos los <li>: fuera en nuestras listas */
+.cof-page ul, .cof-page ol { margin-left: 0 !important; padding-left: 0 !important; }
+.cof-page li { padding-left: 0 !important; list-style: none !important; }
+.cof-page .cof-steps3 li::before,
+.cof-page .cof-how li::before,
+.cof-page li:not(.cof-easy-li)::before { content: none !important; display: none !important; }
+/* Los ✓ de "Vale con importes aproximados…" se mantienen, colocados en línea */
+.cof-landing .cof-easy li::before {
+	content: "" !important;
+	display: inline-block !important;
+	position: static !important;
+	top: auto !important; left: auto !important;
+	margin: 0 !important;
+	width: 16px !important; height: 16px !important;
+	border-radius: 0 !important;
+	background-color: transparent !important;
+}
+/* La lista numerada de la confirmación conserva sus números */
+.cof-landing .cof-next ol { padding-left: 20px !important; }
+.cof-landing .cof-next li { list-style: decimal !important; }
+
+/* Placeholders con nuestra letra y tamaño (el tema los pone en Roboto 13 px) */
+.cof-page input::placeholder,
+.cof-page textarea::placeholder {
+	font-family: var(--cof-font) !important;
+	font-size: 16px !important;
+	color: #A9A09B !important;
+	opacity: 1 !important;
+}
+
+/* Botón "Anterior": el tema de Gravity Forms lo dejaba sin fondo */
+.cof-landing .gform_wrapper .gform_previous_button,
+.cof-landing .gform_wrapper button.gform_previous_button,
+.cof-landing .gform_wrapper .gform-theme-button--secondary {
+	min-height: 48px !important;
+	padding: 12px 24px !important;
+	border: 0 !important;
+	border-radius: 8px !important;
+	background: #F4EFEC !important;
+	color: var(--cof-ink) !important;
+	font-family: var(--cof-font) !important;
+	font-size: 1.05rem !important;
+	font-weight: 600 !important;
+	box-shadow: none !important;
+}
+.cof-landing .gform_wrapper .gform_previous_button:hover { background: #ECE4DF !important; }
+.cof-landing .gform_wrapper .gform_next_button,
+.cof-landing .gform_wrapper .gform_button {
+	font-family: var(--cof-font) !important;
+	border-radius: 8px !important;
+}
+
+/* Tarjetas de pasos: recuperan su margen interior (el blindaje de listas lo quitaba) */
+.cof-landing .cof-steps3 li { padding: 18px !important; }
+@media (max-width: 640px) {
+	.cof-landing .cof-steps3 li { padding: 14px 16px !important; }
+}
+
+/* Confianza: una sola línea discreta bajo la tarjeta (sin cajas ni teléfono repetido) */
+.cof-trust { display: block !important; max-width: 880px; margin: 20px auto 44px; padding: 0 16px; }
+.cof-page .cof-trust__line {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin: 0;
+	font-size: .9rem;
+	color: var(--cof-muted);
+	text-align: center;
+}
+.cof-page .cof-trust__line svg { flex: 0 0 auto; width: 18px; height: 18px; color: var(--cof-muted); }
+
+/* =====================================================================
+   v3 · Bienvenida: estado de los pasos coherente con la barra de progreso
+   ===================================================================== */
+.cof-landing .cof-steps3 li.cof-steps3--actual { border-color: var(--cof-red); box-shadow: 0 0 0 1px var(--cof-red) inset; }
+.cof-landing .cof-steps3 li.cof-steps3--pendiente .cof-steps3-ico { background: #F4EFEC; color: var(--cof-muted); }
+.cof-landing .cof-steps3 li.cof-steps3--pendiente .cof-steps3-txt small { color: var(--cof-muted); }
+.cof-landing .cof-steps3-badge {
+	align-self: flex-start;
+	margin-top: 8px;
+	padding: 3px 8px;
+	border-radius: 6px;
+	background: #FFF1EE;
+	color: var(--cof-red);
+	font-size: .75rem;
+	font-style: normal;
+	font-weight: 600;
+}
+.cof-landing .cof-secure { grid-column: 1 / -1; width: 100%; margin: -8px 0 20px; }
+
+/* v3 · Franja con texto más largo y bienvenida sin tarjetas */
+.cof-page .cof-hero-text { max-width: 640px; }
+.cof-landing .cof-welcome { padding: 8px 0 4px; }
+.cof-landing .cof-welcome .cof-step-title { font-size: 1.7rem; }
+.cof-landing .cof-welcome .cof-step-subtitle { font-size: 1.1rem; max-width: 560px; }
+
+/* =====================================================================
+   v3 · Jerarquía: franja ligera, tarjeta protagonista
+   ===================================================================== */
+.cof-hero-band__in { padding: 40px 24px 132px 48px; }
+.cof-page .cof-hero-title { font-size: 2.1rem; }
+.cof-page .cof-hero-text { margin: 10px 0 0; font-size: 1.1rem; }
+
+/* Bienvenida sin barra de pasos */
+.cof-landing .cof-en-inicio .gf_page_steps { display: none !important; }
+.cof-landing .gform_wrapper .gf_step.cof-step-oculto { display: none !important; }
+.cof-landing .cof-en-inicio .gform_body { padding-top: 32px; }
+
+.cof-landing .cof-welcome { padding: 0; }
+.cof-landing .cof-welcome .cof-step-title { margin-bottom: 10px; font-size: 2rem; }
+.cof-landing .cof-welcome-text { max-width: 620px; margin: 0; font-size: 1.15rem; line-height: 1.55; color: var(--cof-ink); }
+.cof-landing .cof-welcome-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 24px;
+	margin: 20px 0 0 !important;
+	padding: 0 !important;
+	list-style: none;
+}
+.cof-landing .cof-welcome-meta li {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	font-size: .95rem;
+	color: var(--cof-muted);
+}
+.cof-landing .cof-welcome-meta li::before {
+	content: "" !important;
+	display: inline-block !important;
+	position: static !important;
+	flex: 0 0 18px;
+	width: 18px !important; height: 18px !important;
+	margin: 0 !important;
+	border-radius: 0 !important;
+	background: center / 18px no-repeat !important;
+}
+.cof-landing .cof-welcome-meta .cof-meta-time::before {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D61E38' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") !important;
+}
+.cof-landing .cof-welcome-meta .cof-meta-ok::before {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D61E38' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") !important;
+}
+
+/* Botón de la bienvenida: grande y a todo el ancho */
+.cof-landing .cof-en-inicio .gform_page_footer { padding-top: 16px; }
+.cof-landing .cof-en-inicio .gform_page_footer .gform_next_button {
+	width: 100% !important;
+	min-height: 56px !important;
+	margin-left: 0 !important;
+	font-size: 1.15rem !important;
+}
+
+@media (max-width: 640px) {
+	.cof-hero-band__in { padding: 22px 18px 60px 36px; }
+	.cof-page .cof-hero-title { font-size: 1.55rem; }
+	.cof-page .cof-hero-text { font-size: 1rem; }
+	.cof-main { margin-top: -40px; }
+	.cof-landing .cof-en-inicio .gform_body { padding-top: 24px; }
+	.cof-landing .cof-welcome .cof-step-title { font-size: 1.65rem; }
+	.cof-landing .cof-welcome-text { font-size: 1.05rem; }
+	.cof-landing .cof-welcome-meta { flex-direction: column; gap: 8px; }
+}
+
+/* =====================================================================
+   PIE ROJO (modelo cofidis.es): logo + línea de enlaces legales
+   ===================================================================== */
+.cof-site-footer.cof-footer-red { background: var(--cof-red); border-top: 0; color: rgba(255, 255, 255, .85); }
+.cof-footer-red .cof-site-footer__in {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px 28px;
+	max-width: 1120px;
+	padding: 26px 24px;
+}
+.cof-foot-logo { display: inline-flex; align-items: center; }
+.cof-foot-logo__img { display: block; height: 30px; width: auto; }
+.cof-foot-logo__img[src=""] { display: none; }
+.cof-foot-logo__img:not([src=""]) + .cof-foot-logo__txt { display: none; }
+.cof-page .cof-foot-logo__txt { font-size: 1.5rem; font-weight: 600; letter-spacing: -.02em; color: #fff; }
+.cof-foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; flex: 1 1 auto; justify-content: center; }
+.cof-page .cof-foot-links a {
+	padding: 0 14px;
+	border-left: 1px solid rgba(255, 255, 255, .35);
+	color: #fff !important;
+	font-size: .9rem;
+	font-weight: 500;
+	line-height: 1.2;
+	text-decoration: none !important;
+}
+.cof-page .cof-foot-links a:first-child { border-left: 0; }
+.cof-page .cof-foot-links a:hover { text-decoration: underline !important; }
+.cof-page .cof-foot-copy { margin: 0; font-size: .82rem; color: rgba(255, 255, 255, .8); white-space: nowrap; }
+
+@media (max-width: 640px) {
+	.cof-footer-red .cof-site-footer__in { flex-direction: column; align-items: flex-start; padding: 24px 18px; }
+	.cof-foot-links { justify-content: flex-start; }
+	.cof-page .cof-foot-links a { padding: 4px 12px 4px 0; border-left: 0; margin-right: 4px; }
+	.cof-page .cof-foot-copy { white-space: normal; }
+}
+
+/* =====================================================================
+   v4 · TODO DENTRO DE LA TARJETA BLANCA (diseño validado el 03/12/2026)
+   Cabecera arriba del todo · tarjeta con bienvenida y valoraciones ·
+   barra "Paso 1 de 2" propia · pie rojo siempre abajo
+   ===================================================================== */
+
+/* ---------- Página: sin hueco del tema arriba y pie pegado abajo ---------- */
+body:has(.cof-page) { margin: 0 !important; padding: 0 !important; background: #F8F2EE !important; }
+.cof-tema-vacio { display: none !important; }
+.cof-page {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: 100svh;
+	background: #F8F2EE;
+}
+.cof-page.cof-en-body { width: auto; margin: 0; }
+.admin-bar .cof-page { min-height: calc(100vh - 32px); }
+
+/* Cabecera blanca, sin la línea roja de arriba */
+.cof-page .cof-site-header { flex: 0 0 auto; border-top: 0 !important; border-bottom: 1px solid #EFE6E1; }
+@media (min-width: 783px) { .admin-bar .cof-page .cof-site-header { top: 32px; } }
+.cof-site-logo__img { height: 34px; max-width: 180px; object-fit: contain; }
+
+/* Lo que ya no se usa */
+.cof-hero-band, .cof-trust { display: none !important; }
+
+/* Zona central */
+.cof-page .cof-main {
+	flex: 1 0 auto;
+	width: 100%;
+	max-width: none;
+	margin: 0 !important;
+	padding: 56px 16px 44px;
+}
+.cof-page .cof-site-footer { flex: 0 0 auto; }
+
+/* ---------- Tarjeta ---------- */
+.cof-page .cof-main .cof-tarjeta {
+	width: 100%;
+	max-width: 760px; /* ANCHO EN ESCRITORIO */
+	margin: 0 auto;
+	border-radius: 20px;
+	box-shadow: 0 24px 60px -24px rgba(90, 40, 30, .28), 0 2px 6px rgba(90, 40, 30, .05);
+	overflow: hidden;
+}
+.cof-tarjeta .gform_wrapper { margin: 0 !important; padding: 0 !important; }
+.cof-tarjeta .gform_wrapper form { margin: 0 !important; }
+.cof-landing .gform_wrapper .gform_body { padding: 40px 48px 0 !important; }
+.cof-landing .gform_wrapper .gform_body .gform_page_footer { padding-left: 0; padding-right: 0; padding-bottom: 40px; }
+.cof-landing .gform_wrapper .gform_validation_errors { margin: 32px 48px 0 !important; }
+
+/* Los pasos de Gravity Forms se sustituyen por la barra propia */
+.cof-landing .gform_wrapper .gf_page_steps,
+.cof-landing .gform_wrapper .gf_progressbar_wrapper { display: none !important; }
+
+/* Campos ocultos: no ocupan sitio (se siguen enviando) */
+.cof-landing .gform_wrapper .gform_hidden,
+.cof-landing .gform_wrapper .gfield--type-hidden { display: none !important; margin: 0 !important; }
+
+/* ---------- Barra de progreso: "Paso 1 de 2" ---------- */
+.cof-landing .cof-stepper { margin: 0 0 28px; }
+.cof-landing .cof-stepper:empty,
+.cof-landing .cof-en-inicio .cof-stepper { display: none; }
+.cof-landing .cof-stepper__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+.cof-landing .cof-stepper__now {
+	font-size: .85rem !important;
+	font-weight: 600;
+	letter-spacing: .05em;
+	text-transform: uppercase;
+	color: var(--cof-red);
+}
+.cof-landing .cof-stepper__next { font-size: .85rem !important; color: var(--cof-muted); text-align: right; }
+.cof-landing .cof-stepper__bar { display: grid; gap: 6px; }
+.cof-landing .cof-stepper__bar i { display: block; height: 6px; border-radius: 99px; background: #EFE6E1; transition: background .3s ease; }
+.cof-landing .cof-stepper__bar i.is-on { background: var(--cof-red); }
+.cof-landing .cof-stepper__labels { display: grid; gap: 6px; margin-top: 8px; }
+.cof-landing .cof-stepper__labels span { font-size: .85rem !important; color: var(--cof-muted); }
+.cof-landing .cof-stepper__labels .is-current { color: var(--cof-ink); font-weight: 600; }
+.cof-landing .cof-stepper__labels .is-done { color: var(--cof-red); font-weight: 500; }
+
+/* ---------- Bienvenida ---------- */
+.cof-landing .cof-en-inicio .gform_body { padding-top: 44px !important; }
+.cof-landing .cof-en-inicio .gfield.cof-inicio { margin: 0 !important; }
+.cof-landing .cof-welcome { padding: 0 !important; }
+.cof-landing .cof-welcome-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 18px; }
+.cof-landing .cof-welcome .cof-hola {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-size: 1.35rem !important;
+	font-weight: 600 !important;
+	line-height: 1.2 !important;
+	color: var(--cof-red) !important;
+}
+.cof-landing .cof-illu { flex: 0 0 auto; display: block; width: 150px; height: 52px; }
+.cof-landing .cof-illu svg { display: block; width: 100%; height: 100%; }
+.cof-landing .cof-welcome-title {
+	margin: 0 0 14px !important;
+	padding: 0 !important;
+	font-family: var(--cof-font) !important;
+	font-size: 2.25rem !important;
+	font-weight: 700 !important;
+	line-height: 1.12 !important;
+	letter-spacing: -.01em !important;
+	text-transform: none !important;
+	color: var(--cof-ink) !important;
+	border: 0 !important;
+	background: none !important;
+}
+.cof-landing .cof-welcome-title span { font: inherit !important; color: var(--cof-red) !important; }
+.cof-landing .cof-welcome .cof-welcome-text {
+	max-width: none;
+	margin: 0 0 22px !important;
+	font-size: 1.15rem !important;
+	line-height: 1.55 !important;
+	color: #4A403C !important;
+}
+.cof-landing .cof-welcome .cof-welcome-time {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 !important;
+	font-size: 1rem !important;
+	font-weight: 500;
+	line-height: 1.3;
+	color: var(--cof-ink) !important;
+}
+.cof-landing .cof-welcome-time::before {
+	content: "";
+	flex: 0 0 20px;
+	width: 20px; height: 20px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D61E38' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center / 20px no-repeat;
+}
+
+/* Botón: grande, a todo el ancho */
+.cof-landing .cof-en-inicio .gform_body .gform_page_footer { margin: 30px 0 0 !important; padding: 0 !important; }
+.cof-landing .cof-en-inicio .gform_page_footer .gform_next_button {
+	width: 100% !important;
+	min-height: 58px !important;
+	margin: 0 !important;
+	border-radius: 10px !important;
+	font-size: 1.15rem !important;
+	font-weight: 600 !important;
+	box-shadow: 0 6px 14px -8px rgba(214, 30, 56, .45) !important;
+}
+
+/* "Estudio gratuito y sin compromiso" */
+.cof-landing .cof-inicio-extra .cof-reassure {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin: 20px 0 0 !important;
+	font-size: .95rem !important;
+	color: var(--cof-muted) !important;
+}
+.cof-landing .cof-reassure svg { flex: 0 0 auto; color: #2E8B57; }
+.cof-landing .cof-reassure span { font-size: inherit !important; color: inherit; }
+
+/* Valoraciones en la base de la tarjeta */
+.cof-landing .cof-proof {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	margin: 32px -48px 0;
+	border-top: 1px solid #EFE6E1;
+	background: #FBF7F4;
+}
+.cof-landing .cof-proof__item { display: flex; align-items: flex-start; gap: 14px; padding: 22px 24px; }
+.cof-landing .cof-proof__item + .cof-proof__item { border-left: 1px solid #EFE6E1; }
+.cof-landing .cof-proof__ico {
+	flex: 0 0 40px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px; height: 40px;
+	margin-top: 1px;
+	overflow: hidden;
+	border: 1px solid #EFE6E1;
+	border-radius: 10px;
+	background: #fff;
+	color: var(--cof-red);
+}
+.cof-landing .cof-proof__ico img { display: block; width: 28px; height: 28px; object-fit: contain; }
+.cof-landing .cof-proof__ico img[src=""] { display: none; }
+.cof-landing .cof-proof__ico img:not([src=""]) + svg { display: none; }
+.cof-landing .cof-proof__txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cof-landing .cof-proof__txt b {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 1.05rem;
+	font-weight: 700;
+	line-height: 1.15;
+	color: var(--cof-ink);
+}
+.cof-landing .cof-proof__txt > span { font-size: .84rem !important; line-height: 1.35; color: var(--cof-muted); }
+.cof-landing .cof-stars { display: inline-flex; gap: 1px; font-style: normal; }
+.cof-landing .cof-stars svg { display: block; }
+
+/* Nota "datos a…" bajo la tarjeta: solo en la bienvenida */
+.cof-page .cof-since { display: none; max-width: 760px; margin: 16px auto 0; text-align: center; font-size: .75rem !important; color: #A9A09B; }
+html.cof-inicio-on .cof-page .cof-since { display: block; }
+
+/* ---------- Móvil ---------- */
+@media (max-width: 640px) {
+	.cof-page .cof-main { padding: 20px 12px 28px; }
+	.cof-page .cof-main .cof-tarjeta {
+		width: auto !important;
+		max-width: none !important;
+		margin: 0 !important;
+		border-radius: 18px !important;
+		box-shadow: 0 18px 40px -22px rgba(90, 40, 30, .3), 0 1px 4px rgba(90, 40, 30, .05) !important;
+	}
+	.cof-landing .gform_wrapper .gform_body { padding: 26px 18px 0 !important; }
+	.cof-landing .gform_wrapper .gform_body .gform_page_footer { padding-bottom: 24px; }
+	.cof-landing .gform_wrapper .gform_validation_errors { margin: 20px 18px 0 !important; }
+	.cof-landing .cof-stepper { margin-bottom: 22px; }
+
+	.cof-landing .cof-en-inicio .gform_body { padding: 28px 22px 0 !important; }
+	.cof-landing .cof-welcome .cof-hola { font-size: 1.2rem !important; }
+	.cof-landing .cof-illu { width: 118px; height: 41px; }
+	.cof-landing .cof-welcome-title { font-size: 1.75rem !important; }
+	.cof-landing .cof-welcome .cof-welcome-text { font-size: 1.05rem !important; }
+	.cof-landing .cof-en-inicio .gform_body .gform_page_footer { margin-top: 26px !important; }
+
+	.cof-landing .cof-proof { grid-template-columns: 1fr; margin: 26px -22px 0; }
+	.cof-landing .cof-proof__item { padding: 16px 22px; }
+	.cof-landing .cof-proof__item + .cof-proof__item { border-left: 0; border-top: 1px solid #EFE6E1; }
+	.cof-landing .cof-proof__txt br { display: none; }
+	.cof-page .cof-since { padding: 0 12px; }
+}
+
+/* Seguridad: el tema no pone marco a los grupos de opciones */
+.cof-landing .gform_wrapper fieldset.gfield { min-width: 0; border: 0; }
+.cof-landing fieldset.gfield { padding: 0; } /* poca prioridad: las tarjetas de deuda mantienen su relleno */
+
+/* Pantalla final: aire bajo "Qué pasa ahora" */
+.cof-landing .cof-thanks { padding-bottom: 44px !important; }
+@media (max-width: 640px) { .cof-landing .cof-thanks { padding-bottom: 28px !important; } }
+
+/* =====================================================================
+   v5 · PROTECCIÓN DE DATOS: "Autorizo todos" + 4 casillas con popup
+   ===================================================================== */
+.cof-landing .cof-rgpd-group {
+	grid-column: 1 / -1;
+	width: 100%;
+	margin: 4px 0 20px;
+	border: 1px solid #EFE6E1;
+	border-radius: 12px;
+	background: #fff;
+	overflow: hidden;
+}
+.cof-landing .cof-rgpd-all {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 16px 18px;
+	border-bottom: 1px solid #EFE6E1;
+	background: #FBF7F4;
+}
+.cof-landing .cof-rgpd-all label { margin: 0; font-size: 1rem !important; font-weight: 600; line-height: 1.4; color: var(--cof-ink); cursor: pointer; }
+.cof-landing .cof-rgpd-group input[type="checkbox"] {
+	flex: 0 0 20px;
+	width: 20px !important; height: 20px !important;
+	margin: 1px 0 0 !important;
+	accent-color: var(--cof-red);
+	cursor: pointer;
+}
+.cof-landing .cof-rgpd-list { padding: 4px 18px 6px 50px; }
+.cof-landing .gform_wrapper .cof-rgpd-list .gfield.cof-rgpd {
+	margin: 0 !important;
+	padding: 10px 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: none !important;
+}
+.cof-landing .gform_wrapper .cof-rgpd-list .gfield.cof-rgpd + .gfield.cof-rgpd { border-top: 1px solid #F4EEEA !important; }
+.cof-landing .gform_wrapper .cof-rgpd .gfield_label { display: none !important; }
+.cof-landing .gform_wrapper .cof-rgpd .ginput_container_consent { display: flex; align-items: flex-start; gap: 12px; }
+.cof-landing .gform_wrapper .cof-rgpd .gfield_consent_label { font-size: .92rem !important; line-height: 1.45; color: #4A403C; cursor: pointer; }
+.cof-landing .gform_wrapper .cof-rgpd .gfield_consent_description { display: none !important; }
+.cof-landing .gform_wrapper .cof-rgpd.gfield_contains_required .gfield_consent_label::after { content: " *"; color: var(--cof-red); font-weight: 600; }
+.cof-landing .cof-rgpd-group a.cof-legal {
+	color: inherit !important;
+	font-weight: 600 !important;
+	text-decoration: underline !important;
+	text-decoration-color: rgba(214, 30, 56, .55) !important;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+.cof-landing .cof-rgpd-group a.cof-legal:hover { color: var(--cof-red) !important; text-decoration-color: var(--cof-red) !important; }
+.cof-landing .cof-rgpd-all a.cof-legal { font-weight: 600 !important; }
+.cof-landing .gform_wrapper .cof-rgpd.gfield_error .gfield_validation_message,
+.cof-landing .gform_wrapper .cof-rgpd.gfield_error .validation_message { margin: 6px 0 0 32px; }
+.cof-landing .cof-rgpd-group + .cof-secure { margin-top: -8px; }
+
+@media (max-width: 640px) {
+	.cof-landing .cof-rgpd-all { padding: 14px 16px; }
+	.cof-landing .cof-rgpd-list { padding: 2px 16px 4px 48px; }
+}
+
+/* Interruptor "Incluir préstamo…": texto alineado a la izquierda aunque ocupe dos líneas */
+.cof-landing .cof-switch { text-align: left !important; max-width: 100%; }
+.cof-landing .cof-switch-label { flex: 1 1 auto; min-width: 0; line-height: 1.35; }
